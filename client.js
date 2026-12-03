@@ -1,5 +1,5 @@
 /**
- * dsh-reload-restart — 客户端部分。
+ * dsh-reload-and-restart — 客户端部分。
  *
  * 两件事：
  *
@@ -14,7 +14,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-reload-restart',
+  id: 'dsh-reload-and-restart',
   factory(require) {
     var module = { exports: {} }
     var exports = module.exports
@@ -25,11 +25,11 @@ window.__ModuleLoader__.load({
     var useEffect = React.useEffect
     var useRef = React.useRef
 
-    var ROUTE = '/plugins/dsh-reload-restart'
+    var ROUTE = '/plugins/dsh-reload-and-restart'
     var SLOT = 'shell.overlay'
-    var ID = 'dsh-reload-restart'
+    var ID = 'dsh-reload-and-restart'
     var DETAIL_SLOT = 'plugins.detail.section'
-    var DETAIL_ID = 'dsh-reload-restart-config'
+    var DETAIL_ID = 'dsh-reload-and-restart-config'
     var SIZE = 28
     var GAP = 4
     var ROW = SIZE * 2 + GAP
@@ -84,7 +84,7 @@ window.__ModuleLoader__.load({
         credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          'x-dsh-reload-restart-key': token,
+          'x-dsh-reload-and-restart-key': token,
         },
         body: JSON.stringify(payload === undefined ? {} : payload),
       }).then(function (res) {
@@ -273,7 +273,7 @@ window.__ModuleLoader__.load({
         function isOurs(node) {
           for (var n = node; n && n !== document.documentElement; n = n.parentNode) {
             if (n.nodeType !== 1) break
-            if (n.getAttribute && n.getAttribute('data-dsh-reload-restart') !== null) return true
+            if (n.getAttribute && n.getAttribute('data-dsh-reload-and-restart') !== null) return true
           }
           return false
         }
@@ -432,7 +432,7 @@ window.__ModuleLoader__.load({
 
       return h(
         'div',
-        { ref: ownRef, style: style, 'data-dsh-reload-restart': '' },
+        { ref: ownRef, style: style, 'data-dsh-reload-and-restart': '' },
         h(IconButton, { label: '重载', tip: TEXT.reloadTip, disabled: reloadDisabled, onClick: doReload }, RELOAD_ICON),
         h(IconButton, { label: '重启', tip: TEXT.restartTip, disabled: restartDisabled, onClick: doRestart }, RESTART_ICON),
         note === ''
@@ -766,7 +766,7 @@ window.__ModuleLoader__.load({
     function apply(ctx) {
       var slots = resolveSlots(ctx)
       if (slots === null) {
-        console.warn('[dsh-reload-restart] the client has no slots service; nothing to render')
+        console.warn('[dsh-reload-and-restart] the client has no slots service; nothing to render')
         return
       }
 
@@ -778,7 +778,7 @@ window.__ModuleLoader__.load({
           if (typeof slots.inject === 'function') slots.inject(SLOT, reg)
           else reg()
         } catch (error) {
-          console.warn('[dsh-reload-restart] failed to register the overlay', error)
+          console.warn('[dsh-reload-and-restart] failed to register the overlay', error)
         }
       }
 
@@ -799,7 +799,7 @@ window.__ModuleLoader__.load({
           if (typeof slots.inject === 'function') slots.inject(DETAIL_SLOT, reg)
           else reg()
         } catch (error) {
-          console.warn('[dsh-reload-restart] failed to register the settings panel', error)
+          console.warn('[dsh-reload-and-restart] failed to register the settings panel', error)
         }
       }
 
@@ -819,7 +819,7 @@ window.__ModuleLoader__.load({
                 // 宿主不允许移除时忽略
               }
             }
-          }, 'dsh-reload-restart: overlay')
+          }, 'dsh-reload-and-restart: overlay')
 
           ctx.effect(function () {
             mountDetail()
@@ -830,11 +830,11 @@ window.__ModuleLoader__.load({
                 // 宿主不允许移除时忽略
               }
             }
-          }, 'dsh-reload-restart: detail')
+          }, 'dsh-reload-and-restart: detail')
           return
         }
       } catch (error) {
-        console.warn('[dsh-reload-restart] ctx.effect unavailable, mounting directly', error)
+        console.warn('[dsh-reload-and-restart] ctx.effect unavailable, mounting directly', error)
       }
       mountOverlay()
       mountDetail()

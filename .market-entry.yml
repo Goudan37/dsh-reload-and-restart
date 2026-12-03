@@ -1,0 +1,6 @@
+url: https://github.com/OWNER/dsh-reload-and-restart
+name: OWNER/dsh-reload-and-restart
+category: ui
+description:
+  en: Adds Reload and Restart buttons to the DeepSeek Harness header; Reload hot-reloads plugins in the host without interrupting generation, Restart relaunches the app through an external script with a customisable countdown window.
+  zh: 给 DeepSeek Harness 界面左上角加「重载」和「重启」两个按钮：重载在宿主内热重载插件、不中断生成，重启通过外部脚本整棵换掉进程，带可自定义文案的倒计时窗口。

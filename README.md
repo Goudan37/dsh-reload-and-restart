@@ -1,14 +1,14 @@
-# dsh-reload-restart
+# dsh-reload-and-restart
 
 给 DeepSeek Harness 桌面界面左上角加两个按钮：**重载**、**重启**。重载走宿主内的热重载，重启交给外部脚本把进程整棵换掉。两个按钮解决的是两类不同的问题。
 
 ## 装
 
 ```
-dsh plugin --profile desktop add dsh-reload-restart
+dsh plugin --profile desktop add dsh-reload-and-restart
 ```
 
-装完重启 DSH，左上角就多两个按钮。插件市场里搜 `dsh-reload-restart` 也能装。
+装完重启 DSH，左上角就多两个按钮。插件市场里搜 `dsh-reload-and-restart` 也能装。
 
 **装完即用**：重启需要的外部脚本由插件自动部署到 `~/.dsh/reload-restart/`（Windows 上是 `%USERPROFILE%\.dsh\reload-restart\`），并建好快捷方式，不需要你手动准备任何文件。
 
@@ -57,7 +57,7 @@ dsh plugin --profile desktop add dsh-reload-restart
 
 这个插件是从 [dsh-refresh-restart](https://github.com/hulibuld/dsh-refresh-restart) 出发做的，但那边的两个动作是「刷新界面 / 重启」，这边换成了「重载 / 重启」，重启的实现路径也不同。
 
-| | dsh-refresh-restart | dsh-reload-restart |
+| | dsh-refresh-restart | dsh-reload-and-restart |
 | --- | --- | --- |
 | 第一个按钮 | 刷新界面（`location.reload`） | **重载**：调宿主 `hmr.reconcileProfile()`，真正重载插件树 |
 | 重启怎么关应用 | 插件内派助手，等 20 秒优雅退出 | **外部脚本**直接结束进程树，不等待 |
@@ -72,7 +72,7 @@ dsh plugin --profile desktop add dsh-reload-restart
 
 ## 配置
 
-打开 **设置 → 插件 → dsh-reload-restart**，详情页的设置面板里可以直接改：
+打开 **设置 → 插件 → dsh-reload-and-restart**，详情页的设置面板里可以直接改：
 
 | 项 | 说明 |
 | --- | --- |
@@ -86,7 +86,7 @@ dsh plugin --profile desktop add dsh-reload-restart
 
 ```yaml
 - id: reload-restart
-  name: dsh-reload-restart
+  name: dsh-reload-and-restart
   config:
     restartCommand: 'D:\path\to\restart-dsh.lnk'
     waitSeconds: 15
