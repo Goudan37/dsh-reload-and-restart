@@ -1,0 +1,17 @@
+# dsh-reload-restart — bundle patch
+#
+# 本包既是 bundle 也是插件模块，name 就是包名，id 是短标签。
+# config 的每个键都对应 lib/index.js 里的 `export const Config`。
+- insert:
+    - id: reload-restart
+      name: dsh-reload-restart
+      config:
+        # 重启脚本路径。留空 = 由插件自动部署到 ~/.dsh/reload-restart/ 并指向
+        # 那里的快捷方式，装机即用。只有你想用自己已有的脚本时才填绝对路径。
+        restartCommand: ''
+        # HTTP 响应写出后隔多久再拉起脚本，给浏览器留出收到「已接受」的时间。
+        restartWaitMs: 0
+        # 重载的防抖窗口，避免连点。
+        reloadDebounceMs: 800
+        # 关闭到重开之间等多久（秒）。面板里也能改。
+        waitSeconds: 15
