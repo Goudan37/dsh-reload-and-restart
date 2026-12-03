@@ -775,7 +775,7 @@ window.__ModuleLoader__.load({
           var reg = function () {
             return slots.register({ name: SLOT, id: ID, order: 15, registrant: ID }, Controls)
           }
-          if (typeof slots.inject === 'function') slots.inject(ID + ':overlay', reg)
+          if (typeof slots.inject === 'function') slots.inject(SLOT, reg)
           else reg()
         } catch (error) {
           console.warn('[dsh-reload-and-restart] failed to register the overlay', error)
@@ -806,7 +806,7 @@ window.__ModuleLoader__.load({
               },
             )
           }
-          if (typeof slots.inject === 'function') slots.inject(ID + ':detail', reg)
+          if (typeof slots.inject === 'function') slots.inject(DETAIL_SLOT, reg)
           else reg()
         } catch (error) {
           console.warn('[dsh-reload-and-restart] failed to register the settings panel', error)

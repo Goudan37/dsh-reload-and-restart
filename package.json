@@ -1,6 +1,6 @@
 {
   "name": "dsh-reload-and-restart",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "在 DeepSeek Harness 界面左上角加两个按钮：重载（宿主内热重载，不中断生成）和重启（外部脚本整棵换掉进程，带倒计时窗口）。倒计时时长与文案可在插件详情页直接修改。",
   "type": "module",
   "main": "lib/index.js",
