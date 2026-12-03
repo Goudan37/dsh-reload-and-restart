@@ -775,7 +775,7 @@ window.__ModuleLoader__.load({
           var reg = function () {
             return slots.register({ name: SLOT, id: ID, order: 15, registrant: ID }, Controls)
           }
-          if (typeof slots.inject === 'function') slots.inject(SLOT, reg)
+          if (typeof slots.inject === 'function') slots.inject(ID + ':overlay', reg)
           else reg()
         } catch (error) {
           console.warn('[dsh-reload-and-restart] failed to register the overlay', error)
@@ -789,14 +789,24 @@ window.__ModuleLoader__.load({
               { name: DETAIL_SLOT, id: DETAIL_ID, order: 80, registrant: ID },
               function (ownerProps) {
                 // 只在「本插件自己的详情页」里出现。
-                var name =
-                  ownerProps && ownerProps.subject && ownerProps.subject.pkg ? ownerProps.subject.pkg.name : undefined
-                if (name !== ID) return null
+                //
+                // 不要求 name 与包名逐字相等：DSH 在 github: 安装、link 安装、
+                // 市场安装下给出的 subject.pkg.name 不完全一致（有时是包名，
+                // 有时带来源前缀）。只认精确相等会让面板在换了安装方式后整个
+                // 消失。这里放宽成「等于包名 或 名字里含 reload…restart」，
+                // 既能命中自己，也不会跑到别的插件详情页上去。
+                var pkg = ownerProps && ownerProps.subject && ownerProps.subject.pkg
+                var name = pkg && pkg.name ? String(pkg.name) : ''
+                var mine =
+                  name === ID ||
+                  name.indexOf('reload-and-restart') >= 0 ||
+                  name.indexOf('reload-restart') >= 0
+                if (!mine) return null
                 return h(SettingsPanel)
               },
             )
           }
-          if (typeof slots.inject === 'function') slots.inject(DETAIL_SLOT, reg)
+          if (typeof slots.inject === 'function') slots.inject(ID + ':detail', reg)
           else reg()
         } catch (error) {
           console.warn('[dsh-reload-and-restart] failed to register the settings panel', error)
